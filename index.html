@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ring Size Converter – Indian, US, UK and EU ring sizes from mm</title>
+<meta name="description" content="Convert ring sizes between Indian, US, UK and EU (ISO) sizes, or find your size from the inside diameter or circumference of a ring in mm.">
+<style>
+:root{--b:#423A8E;--a:#00CCCD;--y:#FFC107;--r:#DC3545;--g:#198754;--ink:#1f2333;--mu:#5f6368;--ln:#e3e5ea;--bg:#f6f7fb}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+.c{max-width:820px;margin:0 auto;padding:22px 16px 40px}h1{font-size:1.65rem;line-height:1.25;margin:.2em 0 .25em;color:var(--b)}
+.lead{color:var(--mu);margin:0 0 16px}.card{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:18px;margin:0 0 14px}
+label{display:block;font-weight:600;font-size:.92rem;margin:0 0 6px}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+input,select{width:100%;padding:10px 12px;font:inherit;border:1px solid #cfd4dc;border-radius:9px;background:#fff}
+input:focus,select:focus{outline:2px solid var(--b);outline-offset:1px}
+.big{font-size:2.1rem;font-weight:800;color:var(--b);line-height:1.15}.note{font-size:.88rem;color:var(--mu)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:10px}
+.stat{background:#f2f1fa;border-radius:10px;padding:10px 12px}.stat b{display:block;font-size:1.2rem}
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--ln)}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.seg{display:flex;gap:8px;flex-wrap:wrap}.seg label{font-weight:500;display:flex;gap:6px;align-items:center;border:1px solid #cfd4dc;border-radius:9px;padding:8px 12px;cursor:pointer;margin:0}.seg input{width:auto;accent-color:var(--b)}
+a{color:var(--b)}.btn{display:inline-block;background:var(--b);color:#fff;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:9px}.btn.alt{background:var(--a);color:#10313a}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.it{border:1px solid var(--ln);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.it h3{margin:0;font-size:1.02rem}.tag{display:inline-block;font-size:.76rem;background:#f1f3f4;border-radius:20px;padding:2px 9px;margin:0 4px 0 0}
+.it a{margin-top:auto}.hl td{background:#eef9f9;font-weight:700}
+.foot{font-size:.88rem;color:var(--mu);text-align:center;margin-top:18px}.hide{display:none}
+</style>
+</head>
+<body>
+<div class="c">
+<h1>💍 Ring Size Converter</h1>
+<p class="lead">Measure a ring you own (or your finger) and convert between Indian, US, UK and EU ring sizes.</p>
+<div class="card"><div class="row"><div><label for="sy">I know my</label><select id="sy"><option value="c">Finger / ring circumference (mm)</option><option value="d">Ring inside diameter (mm)</option><option value="in">Indian size</option><option value="us">US size</option><option value="eu">EU / ISO size</option></select></div>
+<div><label for="v">Value</label><input id="v" type="number" step="0.25" value="53" inputmode="decimal"></div></div>
+<p class="note">Circumference: wrap a paper strip around the base of your finger, mark it and measure in mm. Diameter: measure the inside of a ring that fits you, edge to edge.</p></div>
+<div class="card" aria-live="polite"><p id="er" style="color:#B42318;font-weight:600;margin:0 0 8px"></p><div class="stats"><div class="stat"><span class="note">Indian</span><b id="oi">–</b></div><div class="stat"><span class="note">US / Canada</span><b id="ou">–</b></div><div class="stat"><span class="note">UK / Australia</span><b id="ok">–</b></div><div class="stat"><span class="note">EU / ISO</span><b id="oe">–</b></div><div class="stat"><span class="note">Inside diameter</span><b id="od">–</b></div><div class="stat"><span class="note">Circumference</span><b id="oc">–</b></div></div>
+<p class="note">EU/ISO size = inside circumference in mm. US sizes step about 2.55 mm (US 6½ ≈ 53.2 mm). Indian sizes step about 1 mm (size 13 ≈ 53.2 mm) – Indian charts differ between jewellers, so check with your jeweller's ring sizer before ordering. Fingers are slightly bigger in warm weather.</p></div>
+<div class="card"><b>Shop with FashionDart</b><p class="note">Hand-picked products and buying guides.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="https://fashiondart.com/product-category/luxury/">Luxury & jewellery picks</a> <a class="btn alt" href="https://fashiondart.com/product-category/women/">Women's fashion</a> </div></div>
+<p class="foot">Free open-source tool by <a href="https://fashiondart.com/">FashionDart</a>. <a href="https://github.com/krisikart-design/ring-size-converter">Code on GitHub</a></p>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},L="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+function toC(s,v){return s==="c"?v:s==="d"?v*Math.PI:s==="in"?v+40.2:s==="us"?v*2.55+36.6:v}
+function uk(c){var n=Math.round((c-37.8)/1.25*2)/2;if(n<0)return "–";var i=Math.floor(n);if(i>25)return "Z+"+(i-25);return L[i]+(n%1?"½":"");}
+var DEF={c:53,d:16.9,in:13,us:6.5,eu:53},RNG={c:"38–80 mm",d:"12–25 mm",in:"1–40",us:"1–16",eu:"38–80"};
+$("sy").addEventListener("change",function(){$("v").value=DEF[$("sy").value];calc();});
+function bad(m){["oi","ou","ok","oe","od","oc"].forEach(function(i){$(i).textContent="–"});$("er").textContent=m;}
+function calc(){var v=+$("v").value,s=$("sy").value;if(!v)return bad("Enter a value.");var c=toC(s,v);if(c<38||c>80)return bad("That doesn't look like a ring size. Usual range for this option: "+RNG[s]+".");$("er").textContent="";$("oi").textContent=Math.round(c-40.2);$("ou").textContent=(Math.round((c-36.6)/2.55*4)/4).toString();$("ok").textContent=uk(c);$("oe").textContent=Math.round(c);$("od").textContent=(c/Math.PI).toFixed(1)+" mm";$("oc").textContent=c.toFixed(1)+" mm";}
+document.addEventListener("input",calc);document.addEventListener("change",calc);calc();
+})();
+</script>
+</body>
+</html>
